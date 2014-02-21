@@ -29,7 +29,7 @@ add the following line in the **`<context ....>`** element of the MyBatis genera
 
 For additional details on how to customize this plugin, see the API docs available in the binary distirbution.
 
-The binary distribution of this plugin may be download from: [Download JAXB Annotations Plugin](https://raw.github.com/mahiarmody/Mbg-Plugin-Jaxb/releases "Download JAXB Annotations Plugin")
+The binary distribution of this plugin may be download from: [Download JAXB Annotations Plugin](https://github.com/mahiarmody/Mbg-Plugin-Jaxb/releases "Download JAXB Annotations Plugin")
 
 ##Serialization of generated Model class fields Examples
 

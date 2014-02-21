@@ -76,7 +76,9 @@ Notice that the photo field is annotated with the @XmlTransient annotation, indi
 **2. To annotate LOB fields/columns as well**
 
 Use the **marshalBlobColumns** property of this plugin to indicate that all LOB (both CLOB, BLOB, BFILE, etc.) columns
-are to be serialized as well. Note that this property's name viz. "marshaBlobColumns" is case sensitive, while its value is case insensitive, and be specified as true or TRUE or True or trUE etc.
+are to be serialized as well. Note that this property's name viz. "marshaBlobColumns" is case sensitive, while its value is case insensitive, and can be specified as true or TRUE or True or trUE etc.
+
+When the **marshalBlobColumns** property is used, all LOB columns in all tables get serialized.
 
 With the following excerpt of the MyBatis Generator XML configuration file, the CookingTutorial class representing the
 CookingTutorial table would be generated as shown below:
@@ -124,7 +126,7 @@ Note that the @XmlTransient annotation is not applied any more, since serializat
 
 This plugin supports customizing of the JAXB annotations on a per class or per class field basis.
 
-Say, for instance the Users class had to also be annotated with the XmlAccessOrder.ALPHABETICAL annotation in addition to the XmlAccessType.FIELD annotation. Furthermore, when serialized, the root element needed to be displayed as USERS as opposed to the default users tag. Additionally, suppose the userId field of the Users class had to be serialized as an XML attribute, the password field was not be serialize at all, the login field was to be marked as a required XML attribute displayed as sign_in rather than login, and photo class field corresponding to the BLOB photo column too was to be serialized. Then the following excerpt of the MyBatis Generator XML configuration file would be used to generate the desired JAXB customizations for the Users class only.
+Say, for instance the Users class had to also be annotated with the XmlAccessOrder.ALPHABETICAL annotation in addition to the XmlAccessType.FIELD annotation. Furthermore, when serialized, the root element needed to be displayed as USERS as opposed to the default users tag. Additionally, suppose the userId field of the Users class had to be serialized as an XML attribute, the password field was not be serialize at all, the login field was to be marked as a required XML attribute displayed as sign_in rather than login, and the photo class field corresponding to the BLOB photo column too was to be serialized. Then the following excerpt of the MyBatis Generator XML configuration file would be used to generate the desired JAXB customizations for the Users class only.
 
 	<context ....">
 		....
@@ -236,7 +238,9 @@ Notice that the getPhoto() property (method) is annotated with the @XmlTransient
 **2. To annotate LOB fields/columns as well**
 
 Use the **marshalBlobColumns** property of this plugin to indicate that all LOB (both CLOB, BLOB, BFILE, etc.) columns
-are to be serialized as well. Note that this property's name viz. "marshaBlobColumns" is case sensitive, while its value is case insensitive, and be specified as true or TRUE or True or trUE etc.
+are to be serialized as well. Note that this property's name viz. "marshaBlobColumns" is case sensitive, while its value is case insensitive, and can be specified as true or TRUE or True or trUE etc.
+
+When the **marshalBlobColumns** property is used, all LOB columns in all tables get serialized.
 
 With the following excerpt of the MyBatis Generator XML configuration file, the CookingTutorial class representing the
 CookingTutorial table would be generated as shown below:
@@ -285,7 +289,7 @@ Note that the @XmlTransient annotation is not applied any more, since serializat
 
 This plugin supports customizing of the JAXB annotations on a per class or per class property (method) basis.
 
-Say, for instance the Users class had to also be annotated with the XmlAccessOrder.ALPHABETICAL annotation in addition to the XmlAccessType.PROPERTY annotation. Furthermore, when serialized, the root element needed to be displayed as USERS as opposed to the default users tag. Additionally, suppose the getUserId() property (method) of the Users class had to be serialized as an XML attribute, the getPassword() property (method) was not be serialize at all, the getLogin() property (method) was to be marked as a required XML attribute displayed as sign_in rather than login, and getPhoto() property (method) corresponding to the BLOB photo column too was to be serialized. Then the following excerpt of the MyBatis Generator XML configuration file would be used to generate the desired JAXB customizations for the Users class only.
+Say, for instance the Users class had to also be annotated with the XmlAccessOrder.ALPHABETICAL annotation in addition to the XmlAccessType.PROPERTY annotation. Furthermore, when serialized, the root element needed to be displayed as USERS as opposed to the default users tag. Additionally, suppose the getUserId() property (method) of the Users class had to be serialized as an XML attribute, the getPassword() property (method) was not be serialize at all, the getLogin() property (method) was to be marked as a required XML attribute displayed as sign_in rather than login, and the getPhoto() property (method) corresponding to the BLOB photo column too was to be serialized. Then the following excerpt of the MyBatis Generator XML configuration file would be used to generate the desired JAXB customizations for the Users class only.
 
 	<context ....">
 		....

@@ -27,11 +27,50 @@ add the following line in the **`<context ....>`** element of the MyBatis genera
 **`<plugin type="org.mybatis.generator.plugins.annotations.PropertyTypeJaxbAnnotations" />`**
 
 
-For additional details on how to customize this plugin, see the API docs available in the binary distirbution.
+For additional details on how to customize this plugin, see the API docs available in the binary distribution.
 
 The binary distribution of this plugin may be download from: [Download JAXB Annotations Plugin](https://github.com/mahiarmody/Mbg-Plugin-Jaxb/releases "Download JAXB Annotations Plugin")
 
 ##Serialization of generated Model class fields Examples
+
+**1. Simplest use - default behavior**
+
+With the following excerpt of the MyBatis Generator XML configuration file, the Users class representing the Users table would be generated as shown below:
+
+	<context ....">
+		....
+		<plugin type="org.mybatis.generator.plugins.annotations.FieldTypeJaxbAnnotations" />
+		....
+		<jdbcConnection .... />
+		<javaModelGenerator .... />
+		<sqlMapGenerator .... />
+		<javaClientGenerator .... />
+
+		<table schema="public" tableName="Users" domainObjectName="Users">
+			....
+		</table>
+		....
+	</context>
+
+Assuming the Users class did not have any fields representing LOB columns, the generated Users class would look like:
+
+	@XmlAccessorType(XmlAccessType.FIELD)
+	@XmlRootElement(name="users")
+	public class Users {
+		....
+		....
+	}
+
+Assuming the Users class had one LOB field called photo, representing a BLOB column in the corresponding users table, the generated Users class would look like:
+
+	@XmlAccessorType(XmlAccessType.FIELD)
+	@XmlRootElement(name="users")
+	public class Users {
+		....
+		@XmlTransient
+		private byte[] photo;
+		....
+	}
 
 
 ##Serialization of generated Model class properties Examples

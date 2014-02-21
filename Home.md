@@ -2,7 +2,7 @@ Welcome to the Mbg-Plugin-Jaxb wiki!
 
 #JAXB Annotations Plugin Wiki
 
-The JAXB Annotations Plugin enables MyBatis Generator (mbg) to add JAXB annotations on
+The JAXB Annotations Plugin enables MyBatis Generator (mbg) to add JAXB annotations to
 the generated Java Model classes. This plugin supports serialization of generated Model class
 fields or properties by adding @XmlAccessorType(XmlAccessType.FIELD) or @XmlAccessorType(XmlAccessType.PROPERTY)
 to the generated model class, as specified in the MyBatis Generator's XML configuration file.

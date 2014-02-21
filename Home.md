@@ -71,6 +71,57 @@ Assuming the Users class had one LOB field called photo, representing a BLOB col
 		private byte[] photo;
 		....
 	}
+Notice that the photo field is annotated with the @XmlTransient annotation, indicating that it will not be serialized.
 
+**2. To annotate LOB fields/columns as well**
+
+Use the **marshalBlobColumns** property of this plugin to indicate that all LOB (both CLOB, BLOB, BFILE, etc.) columns
+are to be serialized as well. Note that this property's name viz. "marshaBlobColumns" is case sensitive, while its value is case insensitive, and be specified as true or TRUE or True or trUE etc.
+
+With the following excerpt of the MyBatis Generator XML configuration file, the CookingTutorial class representing the
+CookingTutorial table would be generated as shown below:
+
+	<context ....">
+		....
+		<plugin type="org.mybatis.generator.plugins.annotations.FieldTypeJaxbAnnotations">
+			<property name="marshalBlobColumns" value="true" />
+		</plugin>
+		....
+		<jdbcConnection .... />
+		<javaModelGenerator .... />
+		<sqlMapGenerator .... />
+		<javaClientGenerator .... />
+
+		<table tableName="CookingTutorial" domainObjectName="CookingTutorial">
+			....
+		</table>
+		....
+	</context>
+
+Assuming the CookingTutorial class did not have any fields representing LOB columns, the generated Users class would look like:
+
+	@XmlAccessorType(XmlAccessType.FIELD)
+	@XmlRootElement(name="cookingTutorial")
+	public class CookingTutorial {
+		....
+		....
+	}
+
+Assuming the CookingTutorial class had a single LOB field called narrative, representing a CLOB column in the corresponding
+CookingTutorial table, the generated Users class would look like:
+
+	@XmlAccessorType(XmlAccessType.FIELD)
+	@XmlRootElement(name="cookingTutorial")
+	public class CookingTutorial {
+		....
+		private String narrative;
+		....
+	}
+Note that the @XmlTransient annotation is not applied any more, since serialization of LOB columns is requested.
+
+
+3. To customize the generated JAXB annotations.
+
+This plugin supports customizing of the JAXB annotations as well on a per class or per class field basis. 
 
 ##Serialization of generated Model class properties Examples

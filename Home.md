@@ -37,7 +37,7 @@ With the following excerpt of the MyBatis Generator XML configuration file, the 
 
 	<context ....">
 		....
-		<plugin type="org.mybatis.generator.plugins.annotations.FieldTypeJaxbAnnotations" />
+		<plugin type="org.mybatis.generator.plugins.jaxbAnnotations.FieldTypeJaxbAnnotations" />
 		....
 		<jdbcConnection .... />
 		<javaModelGenerator .... />
@@ -83,7 +83,7 @@ CookingTutorial table would be generated as shown below:
 
 	<context ....">
 		....
-		<plugin type="org.mybatis.generator.plugins.annotations.FieldTypeJaxbAnnotations">
+		<plugin type="org.mybatis.generator.plugins.jaxbAnnotations.FieldTypeJaxbAnnotations">
 			<property name="marshalBlobColumns" value="true" />
 		</plugin>
 		....
@@ -128,7 +128,7 @@ Say, for instance the Users class had to also be annotated with the XmlAccessOrd
 
 	<context ....">
 		....
-		<plugin type="org.mybatis.generator.plugins.annotations.FieldTypeJaxbAnnotations">
+		<plugin type="org.mybatis.generator.plugins.jaxbAnnotations.FieldTypeJaxbAnnotations">
 			<property name="marshalBlobColumns" value="true" />
 			<property name='public.Users' value='@XmlRootElement(name="USERS")~@XmlAccessorOrder(XmlAccessOrder.ALPHABETICAL)' />
 			<property name='Public.Users.user_Id' value='@XmlAttribute' />
@@ -197,7 +197,7 @@ With the following excerpt of the MyBatis Generator XML configuration file, the 
 
 	<context ....">
 		....
-		<plugin type="org.mybatis.generator.plugins.annotations.PropertyTypeJaxbAnnotations" />
+		<plugin type="org.mybatis.generator.plugins.jaxbAnnotations.PropertyTypeJaxbAnnotations" />
 		....
 		<jdbcConnection .... />
 		<javaModelGenerator .... />
@@ -245,7 +245,7 @@ CookingTutorial table would be generated as shown below:
 
 	<context ....">
 		....
-		<plugin type="org.mybatis.generator.plugins.annotations.PropertyTypeJaxbAnnotations">
+		<plugin type="org.mybatis.generator.plugins.jaxbAnnotations.PropertyTypeJaxbAnnotations">
 			<property name="marshalBlobColumns" value="true" />
 		</plugin>
 		....
@@ -291,7 +291,7 @@ Say, for instance the Users class had to also be annotated with the XmlAccessOrd
 
 	<context ....">
 		....
-		<plugin type="org.mybatis.generator.plugins.annotations.PropertyTypeJaxbAnnotations">
+		<plugin type="org.mybatis.generator.plugins.jaxbAnnotations.PropertyTypeJaxbAnnotations">
 			<property name="marshalBlobColumns" value="true" />
 			<property name='public.Users' value='@XmlRootElement(name="USERS")~@XmlAccessorOrder(XmlAccessOrder.ALPHABETICAL)' />
 			<property name='Public.Users.user_Id' value='@XmlAttribute' />

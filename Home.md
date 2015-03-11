@@ -18,11 +18,11 @@ of the class names to lower case. The remainder of the class name is left unchan
 
 To use this plugin with its default behavior, while specifing the serialization strategy as XmlAccessType.FIELD,
 add the following line in the **`<context ....>`** element of the MyBatis generator's XML configuration file:
-**`<plugin type="org.mybatis.generator.plugins.annotations.FieldTypeJaxbAnnotations" />`**
+**`<plugin type="org.mybatis.generator.plugins.jaxbAnnotations.FieldTypeJaxbAnnotations" />`**
 
 To use this plugin with its default behavior, while specifing the serialization strategy as XmlAccessType.PROPERTY,
 add the following line in the **`<context ....>`** element of the MyBatis generator's XML configuration file:
-**`<plugin type="org.mybatis.generator.plugins.annotations.PropertyTypeJaxbAnnotations" />`**
+**`<plugin type="org.mybatis.generator.plugins.jaxbAnnotations.PropertyTypeJaxbAnnotations" />`**
 
 
 For additional details on how to customize this plugin, see the API docs available in the binary distribution. Some typical usage examples follow.
